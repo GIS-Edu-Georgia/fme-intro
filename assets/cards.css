@@ -1,0 +1,37 @@
+@page{size:A5 landscape; margin:0}
+*{box-sizing:border-box}
+body{margin:0; font-family:"Noto Sans Georgian","Noto Sans","DejaVu Sans",sans-serif; color:#1b1b19; font-size:10.4pt; line-height:1.35}
+.cd{width:210mm; height:148mm; padding:8mm 10mm 7mm; page-break-after:always; break-after:page; position:relative; overflow:hidden;
+  border-top:5mm solid #0e6b6b}
+.cd.pr{border-top-color:#c2570c}
+.cd.ref{border-top-color:#444}
+header{display:flex; gap:8px; align-items:center; margin-bottom:2mm}
+.id{background:#1b1b19; color:#fff; font-weight:700; border-radius:3px; padding:0 6px; font-size:9pt}
+.kind{font-size:7pt; letter-spacing:.8px; color:#6b6b64}
+h2{font-size:15pt; margin:0 0 2mm; line-height:1.2}
+h2 .en{display:block; font-size:11pt; color:#6b6b64; font-weight:500}
+.chain{display:flex; flex-wrap:wrap; align-items:center; gap:3px 5px; margin:1mm 0 3mm}
+.blk{background:#eef5f4; border:1.2px solid #0e6b6b; border-radius:4px; padding:1px 6px; font-family:"DejaVu Sans Mono",monospace; font-size:8.2pt; font-weight:700}
+.pr .blk{background:#fdf1e6; border-color:#c2570c}
+.arr{color:#c2570c; font-weight:700}
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:6mm}
+ul{margin:0; padding-left:4mm}
+li{margin-bottom:1.2mm}
+.en{color:#222}
+.cols > .en{border-left:.4mm solid #d6d6d0; padding-left:4mm}
+ul.en{padding-left:8mm}
+.boxes{position:absolute; left:10mm; right:10mm; bottom:7mm}
+.box{background:#f4f4f1; border-radius:3px; padding:2mm 3mm; font-size:9.2pt}
+.box.en{border-left:none}
+.cover{border-top-color:#0e6b6b; display:flex; flex-direction:column; justify-content:center; gap:3mm; background:#f4faf9}
+.cover h1{font-size:21pt; margin:0; color:#0e6b6b}
+.cover h1 .en{display:block; font-size:14pt; color:#c2570c}
+.cover p{font-size:10pt; margin:0}
+.how{font-size:8.5pt!important; color:#444; background:#fff; padding:3mm; border-radius:3px}
+.small{font-size:8pt!important; color:#6b6b64}
+table.cheat{border-collapse:collapse; width:100%; font-size:7.6pt}
+.cheat td{padding:.3mm 2mm; border-bottom:.2mm solid #e0e0da; vertical-align:top}
+.cheat td:first-child{font-family:"DejaVu Sans Mono",monospace; white-space:nowrap}
+.cheat .en{color:#6b6b64; border-left:none; padding-left:2mm}
+ul.res{columns:2; column-gap:6mm; padding-left:4mm; font-size:7.6pt}
+ul.res span{font-family:"DejaVu Sans Mono",monospace; font-size:6.6pt; color:#0e6b6b; word-break:break-all}

@@ -1,0 +1,17 @@
+/* FME intro theme: loaded after deck.css */
+:root{--accent:#0e6b6b; --accent2:#c2570c}
+:root[data-theme="dark"]{--accent:#4fd1c5; --accent2:#f6ad55}
+.chain{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:10px 0 14px}
+.chain .blk{background:color-mix(in srgb,var(--accent) 12%,var(--bg)); border:2px solid var(--accent); border-radius:8px; padding:5px 12px;
+  font-family:var(--mono); font-size:clamp(12px,1.35vw,16px); font-weight:600; color:var(--ink)}
+.chain .arr{color:var(--accent2); font-weight:700; font-size:1.2em}
+.grid.cheat{grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px}
+.mini{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px; display:flex; flex-direction:column}
+.mini b{font-family:var(--mono); color:var(--accent); font-size:clamp(12px,1.3vw,15px)}
+.mini span{font-size:clamp(11px,1.15vw,13.5px); color:var(--muted)}
+.slide.cover{background:linear-gradient(135deg,#073b3b 0%,#0e6b6b 55%,#c2570c 140%); color:#fff}
+.slide.cover h1,.slide.cover .lead,.slide.cover .kicker,.slide.cover .small{color:#fff}
+.slide.closing h2{color:var(--accent)}
+.grid.g3{grid-template-columns:repeat(3,1fr)} @media (max-width:800px){.grid.g3{grid-template-columns:1fr}}
+html[lang="ka"] .grid.g3 [lang="en"],html[lang="en"] .grid.g3 [lang="ka"]{display:none}
+.grid.ov .mini span{font-size:clamp(13px,1.5vw,18px); color:var(--ink)}

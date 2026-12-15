@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<title>FME — printable cards / საბეჭდი ბარათები</title>
+<link rel="stylesheet" href="../assets/cards.css">
+</head>
+<body>
+
+<article class="cd cover">
+  <h1><span class="ka">FME: მონაცემთა ავტომატიზაცია GIS-ში</span><span class="en">FME: Data Automation for GIS</span></h1>
+  <p class="ka">რა არის FME, რატომ გვჭირდება და როგორ მუშაობს — შესავალი QGIS-ის მომხმარებლებისთვის</p>
+  <p class="en">What FME is, why we need it and how it works — an introduction for QGIS users</p>
+  <p class="how"><b>ქართ.</b> ბარათები A5-ზეა: ორივე ენა გვერდიგვერდ. <b>EN</b> Cards are A5: both languages side by side.<br>
+  <b>იდეა · IDEA</b> T1–T7 &nbsp; <b>WORKFLOW</b> P1–P12 &nbsp; <b>R</b> R1–R2</p>
+  <p class="small">https://github.com/GIS-Edu-Georgia/fme-intro</p>
+</article>
+
+<article class="cd th">
+  <header><span class="id">T1</span><span class="kind">IDEA · იდეა</span></header>
+  <h2><span class="ka">პრობლემა: მონაცემთა ზოო</span><span class="en">The problem: the data zoo</span></h2>
+  
+  <div class="cols">
+    <ul class="ka"><li>ერთი პროექტი = SHP, GeoJSON, Excel, PostGIS, KML, CAD, API…</li><li>თითოეულს აქვს საკუთარი სტრუქტურა, ველების სახელები, კოორდინატთა სისტემა (CRS) და კოდირება.</li><li>QGIS-ში ყველაფერს ხელით ვხსნით, ვასწორებთ და ვინახავთ — ერთხელ კარგია, მეათე ჯერზე მტკივნეულია.</li><li>კითხვა: როგორ გავიმეოროთ იგივე სამუშაო ხვალ, ახალი მონაცემებით, შეცდომის გარეშე?</li></ul>
+    <ul class="en"><li>One project = SHP, GeoJSON, Excel, PostGIS, KML, CAD, APIs…</li><li>Each has its own structure, field names, coordinate reference system (CRS) and encoding.</li><li>In QGIS we open, fix and save everything by hand — fine once, painful the tenth time.</li><li>The question: how do we repeat the same job tomorrow, with new data, without mistakes?</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>✎ </b>ჩამოთვალეთ 3 ფორმატი, რომლითაც ბოლო თვეში იმუშავეთ. რა გიჭირდათ მათ შორის გადასვლისას?</div>
+    <div class="box en"><b>✎ </b>List 3 formats you worked with last month. What was hard when moving between them?</div>
+  </div>
+</article>
+
+<article class="cd th">
+  <header><span class="id">T2</span><span class="kind">IDEA · იდეა</span></header>
+  <h2><span class="ka">რა არის FME?</span><span class="en">What is FME?</span></h2>
+  
+  <div class="cols">
+    <ul class="ka"><li>FME = Feature Manipulation Engine — პროგრამა, რომელიც მონაცემებს კითხულობს, გარდაქმნის და წერს.</li><li>შემქმნელი: Safe Software (კანადა, დაარსდა 1993).</li><li>სივრცითი ETL, რომელიც დღეს ზოგადი მონაცემთა ინტეგრაციის პლატფორმაა; მხარს უჭერს ასობით ფორმატს (Safe-ის მონაცემით 450+).</li><li>სამუშაოს ვხატავთ ბლოკებით (no-code); საჭიროების შემთხვევაში ვამატებთ Python-ს.</li><li>კომერციული პროდუქტია (ლიცენზია/სატესტო პერიოდი); სასწავლო მასალა უფასოა — Safe-ის FME Academy.</li></ul>
+    <ul class="en"><li>FME = Feature Manipulation Engine — software that reads, transforms and writes data.</li><li>Made by Safe Software (Canada, founded 1993).</li><li>Spatial ETL that grew into a general data-integration platform; supports hundreds of formats (450+ per Safe).</li><li>You draw the job with blocks (no-code); add Python when you need it.</li><li>Commercial product (licence / trial); the training material is free — Safe’s FME Academy.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>✎ </b>თქვენი სიტყვებით: FME „მონაცემთა მთარგმნელია“. რას ნიშნავს ეს?</div>
+    <div class="box en"><b>✎ </b>In your own words: FME is a “data translator”. What does that mean?</div>
+  </div>
+</article>
+
+<article class="cd th">
+  <header><span class="id">T3</span><span class="kind">IDEA · იდეა</span></header>
+  <h2><span class="ka">ETL: წაიკითხე → გარდაქმენი → ჩაწერე</span><span class="en">ETL: Read → Transform → Write</span></h2>
+  <div class="chain"><span class="blk">Reader</span><span class="arr">→</span><span class="blk">Transformers</span><span class="arr">→</span><span class="blk">Writer</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Extract (ამოღება) = Reader — კითხულობს წყაროს.</li><li>Transform (გარდაქმნა) = Transformers — ფილტრავს, ასწორებს, ითვლის, აკავშირებს.</li><li>Load (ჩატვირთვა) = Writer — წერს შედეგს სასურველ ფორმატში.</li><li>სამივე ერთად ქმნის workspace-ს (.fmw ფაილი) — ეს თქვენი გამეორებადი „რეცეპტია“.</li></ul>
+    <ul class="en"><li>Extract = Reader — reads the source.</li><li>Transform = Transformers — filter, fix, calculate, join.</li><li>Load = Writer — writes the result in the target format.</li><li>Together they form a workspace (.fmw file) — your repeatable “recipe”.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>✎ </b>QGIS-ში რომელ ინსტრუმენტს ჰგავს? (მინიშნება: Graphical Modeler / Processing Toolbox)</div>
+    <div class="box en"><b>✎ </b>Which QGIS tool does it resemble? (Hint: Graphical Modeler / Processing Toolbox)</div>
+  </div>
+</article>
+
+<article class="cd th">
+  <header><span class="id">T4</span><span class="kind">IDEA · იდეა</span></header>
+  <h2><span class="ka">ძირითადი ცნებები</span><span class="en">Core concepts</span></h2>
+  
+  <div class="cols">
+    <ul class="ka"><li>Feature — ერთი ობიექტი: გეომეტრია + ატრიბუტები (QGIS-ში „ჩანაწერი“).</li><li>Reader / Writer — მონაცემთა წყარო და დანიშნულება; ფორმატი მეორეხარისხოვანია.</li><li>Transformer — ერთი მოქმედება (მაგ. Reprojector, Clipper, Tester). ასობით სტანდარტული ბლოკია.</li><li>Connection — ხაზი, რომლითაც feature-ები ერთი ბლოკიდან მეორეში მიდის; გამოსავალი პორტებია (Passed / Failed).</li><li>Parameter — ცვლადი (საქაღალდე, მანძილი, CRS), რომლითაც workspace მოქნილი ხდება.</li><li>Workspace — მთელი სქემა; Translation Log — მისი გაშვების ანგარიში.</li></ul>
+    <ul class="en"><li>Feature — one object: geometry + attributes (a “record” in QGIS).</li><li>Reader / Writer — source and destination; the format is secondary.</li><li>Transformer — one action (e.g. Reprojector, Clipper, Tester). Hundreds of built-in blocks.</li><li>Connection — the line that carries features from one block to the next; outputs are ports (Passed / Failed).</li><li>Parameter — a variable (folder, distance, CRS) that makes the workspace flexible.</li><li>Workspace — the whole diagram; Translation Log — the report of its run.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>✎ </b>ერთ feature-ს რა ორი ნაწილი აქვს? რომელი მათგანია „Name = Tbilisi“?</div>
+    <div class="box en"><b>✎ </b>What two parts does a feature have? Which one is “Name = Tbilisi”?</div>
+  </div>
+</article>
+
+<article class="cd th">
+  <header><span class="id">T5</span><span class="kind">IDEA · იდეა</span></header>
+  <h2><span class="ka">რატომ FME? ხუთი მიზეზი</span><span class="en">Why FME? Five reasons</span></h2>
+  
+  <div class="cols">
+    <ul class="ka"><li>გამეორებადობა — იგივე სქემა ათასჯერ, იგივე შედეგით.</li><li>ხილვადობა — პროცესი ჩანს სქემაზე: ვისაც არ დაუწერია, ისიც გაიგებს.</li><li>ფორმატებს შორის თარგმნა — ველების გადარქმევა, ტიპები, CRS ერთ ადგილას.</li><li>ავტომატიზაცია — ბრძანების ხაზიდან, განრიგით ან სერვერზე (FME Flow).</li><li>კონტროლი და შემოწმება — ვხედავთ, რამდენი feature გავიდა თითოეულ ეტაპზე.</li></ul>
+    <ul class="en"><li>Repeatability — the same diagram a thousand times, the same result.</li><li>Visibility — the process is on the diagram: even someone who did not write it can follow it.</li><li>Translation between formats — renaming fields, types, CRS in one place.</li><li>Automation — from the command line, on a schedule or on a server (FME Flow).</li><li>Control and checking — you see how many features left each step.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>✎ </b>რომელი ამოცანა გაქვთ, რომელსაც კვირაში 2+ ჯერ იმეორებთ?</div>
+    <div class="box en"><b>✎ </b>Which task do you repeat twice or more a week?</div>
+  </div>
+</article>
+
+<article class="cd th">
+  <header><span class="id">T6</span><span class="kind">IDEA · იდეა</span></header>
+  <h2><span class="ka">FME vs QGIS vs GDAL: სწორი ხელსაწყო</span><span class="en">FME vs QGIS vs GDAL: the right tool</span></h2>
+  
+  <div class="cols">
+    <ul class="ka"><li>QGIS — ინტერაქტიული ანალიზი, ვიზუალიზაცია, კარტოგრაფია, რედაქტირება. უფასო, ღია კოდი.</li><li>GDAL/ogr2ogr — სწრაფი ბრძანების ხაზი ფორმატის გადასაყვანად; ღია კოდი, მაგრამ რთული სქემა ტექსტად იწერება.</li><li>FME — რთული, მრავალეტაპიანი, გამეორებადი მონაცემთა ნაკადები გრაფიკულად; ფასიანი.</li><li>ხშირად ერთად მუშაობენ: FME ამზადებს/ასუფთავებს მონაცემს, QGIS ხატავს რუკას.</li><li>ერთჯერადი რუკა → QGIS. ერთი ფაილის გადაყვანა → ogr2ogr. რთული ნაკადი, ბევრი წყარო, რეგულარულად → FME.</li></ul>
+    <ul class="en"><li>QGIS — interactive analysis, visualisation, cartography, editing. Free, open source.</li><li>GDAL/ogr2ogr — fast command line for format conversion; open source, but complex flows become text scripts.</li><li>FME — complex, multi-step, repeatable data flows built graphically; paid.</li><li>They often work together: FME prepares/cleans the data, QGIS draws the map.</li><li>One-off map → QGIS. Convert one file → ogr2ogr. Complex flow, many sources, regularly → FME.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>✎ </b>რომელ ხელსაწყოს აირჩევდით: (ა) ერთი SHP→GeoJSON, (ბ) 40 ფაილის ყოველკვირეული გასუფთავება და PostGIS-ში ჩატვირთვა?</div>
+    <div class="box en"><b>✎ </b>Which tool would you pick: (a) one SHP→GeoJSON, (b) cleaning 40 files weekly and loading them to PostGIS?</div>
+  </div>
+</article>
+
+<article class="cd th">
+  <header><span class="id">T7</span><span class="kind">IDEA · იდეა</span></header>
+  <h2><span class="ka">FME Form და FME Flow</span><span class="en">FME Form and FME Flow</span></h2>
+  
+  <div class="cols">
+    <ul class="ka"><li>FME Form (ადრე Desktop/Workbench) — კომპიუტერზე; აქ ვაგებთ და ვუშვებთ workspace-ს.</li><li>FME Flow (ადრე Server) — სერვერზე; აქვეყნებს workspace-ებს, უშვებს განრიგით, ტრიგერით, ვებ-აპლიკაციად.</li><li>მოდელი: ავტორი ხატავს Form-ში → აქვეყნებს Flow-ზე → სხვები უშვებენ ღილაკით ან ავტომატურად.</li><li>დამატებით: FME Hub — საზოგადოების მიერ გაზიარებული transformer-ები და workspace-ები.</li></ul>
+    <ul class="en"><li>FME Form (formerly Desktop/Workbench) — on your computer; where you build and run workspaces.</li><li>FME Flow (formerly Server) — on a server; publishes workspaces, runs them on a schedule, by trigger or as a web app.</li><li>Model: an author draws in Form → publishes to Flow → others run it by button or automatically.</li><li>Also: FME Hub — transformers and workspaces shared by the community.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>✎ </b>ვის დაეხმარება Flow უფრო მეტად: ერთ ანალიტიკოსს თუ 20 თანამშრომელს, რომელსაც კოდი არ ესმის?</div>
+    <div class="box en"><b>✎ </b>Who gains more from Flow: one analyst, or 20 colleagues who do not code?</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P1</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ფორმატის გადაყვანა: SHP → GeoJSON</span><span class="en">Format conversion: SHP → GeoJSON</span></h2>
+  <div class="chain"><span class="blk">Reader: Esri Shapefile</span><span class="arr">→</span><span class="blk">Writer: GeoJSON</span></div>
+  <div class="cols">
+    <ul class="ka"><li>File → Generate Workspace: Input = SHP, Output = GeoJSON.</li><li>FME თვითონ ქმნის Reader-ს, Writer-ს და აკავშირებს.</li><li>Run (▶). შედეგი ჩანს Visual Preview-ში.</li><li>შეამოწმეთ QGIS-ში: ატრიბუტები და CRS იგივეა?</li></ul>
+    <ul class="en"><li>File → Generate Workspace: Input = SHP, Output = GeoJSON.</li><li>FME creates the Reader, the Writer and connects them.</li><li>Run (▶). The result shows in Visual Preview.</li><li>Check in QGIS: are the attributes and CRS the same?</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>ეს ოთხი წამი იცვლის ათეულობით ხელით ნაბიჯს. ყველა სხვა workflow ამის ზემოთ შენდება.<br><b>✎ </b>გადაიყვანეთ ნებისმიერი თქვენი SHP GeoJSON-ად და KML-ად — რა შეიცვალა?</div>
+    <div class="box en"><b>⚠ </b>This takes four seconds instead of dozens of manual steps. Every other workflow builds on this.<br><b>✎ </b>Convert any of your SHP files to GeoJSON and to KML — what changed?</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P2</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">კოორდინატთა სისტემის შეცვლა</span><span class="en">Changing the coordinate system</span></h2>
+  <div class="chain"><span class="blk">Reader</span><span class="arr">→</span><span class="blk">Reprojector</span><span class="arr">→</span><span class="blk">Writer</span></div>
+  <div class="cols">
+    <ul class="ka"><li>ჩასვით Reprojector: Source = EPSG:4326, Destination = EPSG:32638 (UTM 38N, საქართველოსთვის).</li><li>თუ წყარო CRS არ იცის, გამოიყენეთ CoordinateSystemSetter.</li><li>Run და შეადარეთ კოორდინატები Data Inspector-ში.</li><li>ერთი workspace — ათეული ფაილი: Reader-ს wildcard (*.shp) მიუთითეთ.</li></ul>
+    <ul class="en"><li>Add a Reprojector: Source = EPSG:4326, Destination = EPSG:32638 (UTM 38N, for Georgia).</li><li>If the source CRS is unknown, use CoordinateSystemSetter first.</li><li>Run and compare coordinates in the Data Inspector.</li><li>One workspace — dozens of files: give the Reader a wildcard (*.shp).</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>ყველაზე ხშირი შეცდომა: Reprojector წყარო CRS-ის გარეშე. ყოველთვის ჯერ გაარკვიეთ, რა CRS აქვს მონაცემს.<br><b>✎ </b>რა განსხვავებაა 4326 და 32638 კოორდინატებს შორის? (გრადუსი vs მეტრი)</div>
+    <div class="box en"><b>⚠ </b>Most common mistake: a Reprojector without a known source CRS. Always find out the data’s CRS first.<br><b>✎ </b>What is the difference between 4326 and 32638 coordinates? (degrees vs metres)</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P3</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ფილტრაცია: მხოლოდ სასურველი ობიექტები</span><span class="en">Filtering: keep only what you need</span></h2>
+  <div class="chain"><span class="blk">Reader</span><span class="arr">→</span><span class="blk">Tester</span><span class="arr">→</span><span class="blk">Writer (Passed)</span><span class="arr">→</span><span class="blk">Logger (Failed)</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Tester-ში პირობა: population &gt; 5000 (ან სხვა ველი).</li><li>Passed → Writer. Failed → Logger ან მეორე Writer („უარყოფილები“).</li><li>ხაზზე ჩანს feature-ების რაოდენობა — დარწმუნდით, რომ ჯამი ემთხვევა.</li><li>რამდენიმე პირობა: AND / OR ერთ Tester-ში.</li></ul>
+    <ul class="en"><li>In Tester set a condition: population &gt; 5000 (or another field).</li><li>Passed → Writer. Failed → Logger or a second Writer (“rejected”).</li><li>Feature counts show on the connections — make sure the totals add up.</li><li>Several conditions: AND / OR inside one Tester.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>QGIS-ში ეს „Select by expression“-ია — განსხვავება ისაა, რომ აქ პირობა შენახულია და გამეორებადია.<br><b>✎ </b>გაფილტრეთ მუნიციპალიტეტები, რომლებშიც მოსახლეობა 10 000-ზე მეტია. რამდენი დარჩა?</div>
+    <div class="box en"><b>⚠ </b>In QGIS this is “Select by expression” — the difference is that here the condition is saved and repeatable.<br><b>✎ </b>Filter municipalities with a population above 10 000. How many remain?</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P4</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ჭრა პოლიგონით</span><span class="en">Clipping with a polygon</span></h2>
+  <div class="chain"><span class="blk">Reader: ხაზები / roads</span><span class="arr">→</span><span class="blk">Reader: საზღვარი / boundary</span><span class="arr">→</span><span class="blk">Clipper</span><span class="arr">→</span><span class="blk">Writer</span></div>
+  <div class="cols">
+    <ul class="ka"><li>ორი Reader: გასაჭრელი მონაცემი (Clippee) და საჭრელი პოლიგონი (Clipper).</li><li>Clipper ბლოკს ორი შესასვლელი აქვს: Clipper და Clippee.</li><li>გამოსასვლელი Inside — ის, რაც პოლიგონშია; Outside — დანარჩენი.</li><li>ორივე მონაცემს ერთი CRS უნდა ჰქონდეს (Reprojector!).</li></ul>
+    <ul class="en"><li>Two Readers: the data to cut (Clippee) and the cutting polygon (Clipper).</li><li>The Clipper block has two inputs: Clipper and Clippee.</li><li>Output Inside — what is within the polygon; Outside — the rest.</li><li>Both datasets must share one CRS (Reprojector!).</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>Clipper-ის შედეგი ცარიელია? 90%-ში CRS-ები განსხვავდება — ჯერ ეს შეამოწმეთ.<br><b>✎ </b>გამოჭერით გზები ერთი მუნიციპალიტეტის საზღვრით.</div>
+    <div class="box en"><b>⚠ </b>Clipper gives an empty result? In 90% of cases the CRSs differ — check that first.<br><b>✎ </b>Clip the roads with one municipality boundary.</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P5</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ცხრილის მიბმა რუკასთან (Excel/CSV → პოლიგონი)</span><span class="en">Joining a table to a map (Excel/CSV → polygon)</span></h2>
+  <div class="chain"><span class="blk">Reader: პოლიგონები</span><span class="arr">→</span><span class="blk">Reader: CSV/Excel</span><span class="arr">→</span><span class="blk">FeatureMerger</span><span class="arr">→</span><span class="blk">Writer</span></div>
+  <div class="cols">
+    <ul class="ka"><li>პოლიგონები = Requestor; ცხრილი = Supplier.</li><li>Join On: საერთო გასაღები (მაგ. კოდი ან სახელი).</li><li>Merged → შედეგი; NotMerged / Unreferenced → შესამოწმებელი ჩანაწერები.</li><li>ახალ FME-ში არის ასევე Joiner (Left / Inner / Full join).</li></ul>
+    <ul class="en"><li>Polygons = Requestor; table = Supplier.</li><li>Join On: a shared key (e.g. a code or a name).</li><li>Merged → result; NotMerged / Unreferenced → records to check.</li><li>Newer FME also has Joiner (Left / Inner / Full join).</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>სწორედ აქ ჩანს FME-ის ძალა: ხედავთ, რომელი ჩანაწერები ვერ მოერგო (მაგალითად, სახელებში ბეჭდური შეცდომა).<br><b>✎ </b>მიაბით მოსახლეობის CSV რეგიონების SHP-ს. რამდენი ჩანაწერი ვერ მოერგო და რატომ?</div>
+    <div class="box en"><b>⚠ </b>This is where FME shines: you see exactly which records did not match (e.g. a typo in a name).<br><b>✎ </b>Join a population CSV to a regions SHP. How many records did not match, and why?</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P6</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">სივრცითი ანალიზი: Buffer + Dissolve</span><span class="en">Spatial analysis: Buffer + Dissolve</span></h2>
+  <div class="chain"><span class="blk">Reader</span><span class="arr">→</span><span class="blk">Buffer</span><span class="arr">→</span><span class="blk">Dissolver</span><span class="arr">→</span><span class="blk">AreaCalculator</span><span class="arr">→</span><span class="blk">Writer</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Buffer: მანძილი — 500 მ (მეტრიან CRS-ში!).</li><li>Dissolver: გადაფარული ზონების გაერთიანება.</li><li>AreaCalculator: ფართობი ახალ ატრიბუტში.</li><li>მანძილი გააკეთეთ published parameter-ად, რომ შეცვლა გაშვებისას შეიძლებოდეს.</li></ul>
+    <ul class="en"><li>Buffer: distance — 500 m (in a metric CRS!).</li><li>Dissolver: merge overlapping zones.</li><li>AreaCalculator: area into a new attribute.</li><li>Make the distance a published parameter so it can be changed at run time.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>ეს QGIS-ის Buffer → Dissolve → Field calculator-ს იმეორებს; განსხვავება — სქემა ერთი ღილაკით ხელახლა გაეშვება.<br><b>✎ </b>ააგეთ 300 მ ზონა სკოლების გარშემო; დათვალეთ საერთო ფართობი.</div>
+    <div class="box en"><b>⚠ </b>This repeats QGIS Buffer → Dissolve → Field calculator; the difference — the diagram re-runs with one button.<br><b>✎ </b>Build a 300 m zone around schools; compute the total area.</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P7</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ბევრი ფაილი ერთად (batch)</span><span class="en">Many files at once (batch)</span></h2>
+  <div class="chain"><span class="blk">Reader: *.shp (wildcard)</span><span class="arr">→</span><span class="blk">AttributeManager</span><span class="arr">→</span><span class="blk">Reprojector</span><span class="arr">→</span><span class="blk">Writer (ერთი ფაილი / one file)</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Reader-ში მიუთითეთ საქაღალდე და ნიღაბი: *.shp — ყველა ფაილი ერთ Reader-ში შედის.</li><li>ატრიბუტი fme_feature_type გვეუბნება, რომელი ფაილიდან მოვიდა feature.</li><li>AttributeManager: ველების გადარქმევა და დაჯგუფება ერთ სტანდარტულ სქემაზე.</li><li>Writer: ერთი გაერთიანებული ფაილი ან თითო ფაილზე თითო გამოსავალი (fanout).</li></ul>
+    <ul class="en"><li>In the Reader give a folder and a mask: *.shp — all files go through one Reader.</li><li>The attribute fme_feature_type says which file a feature came from.</li><li>AttributeManager: rename and arrange fields into one standard schema.</li><li>Writer: one merged file, or one output per input (fanout).</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>ეს ის შემთხვევაა, სადაც ხელით მუშაობა საათებს ართმევს, workspace კი წუთებში ასრულებს.<br><b>✎ </b>გააერთიანეთ 5 ფაილი ერთ GeoPackage-ში სტანდარტული ველებით.</div>
+    <div class="box en"><b>⚠ </b>This is where manual work takes hours and a workspace takes minutes.<br><b>✎ </b>Merge 5 files into one GeoPackage with standard fields.</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P8</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ვებ-მონაცემები: API-დან რუკამდე</span><span class="en">Web data: from API to map</span></h2>
+  <div class="chain"><span class="blk">Creator</span><span class="arr">→</span><span class="blk">HTTPCaller</span><span class="arr">→</span><span class="blk">GeoJSON Reader / FeatureReader</span><span class="arr">→</span><span class="blk">Reprojector</span><span class="arr">→</span><span class="blk">Writer</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Creator იძლევა ერთ „ცარიელ“ feature-ს, რომელიც დაიწყებს ნაკადს.</li><li>HTTPCaller: URL-ის გამოძახება (მაგ. ღია GeoJSON ფიდი, როგორიცაა USGS-ის მიწისძვრები).</li><li>შედეგი ტექსტია — გადააქციეთ feature-ებად (FeatureReader / JSONFragmenter).</li><li>განრიგით გაშვებისას რუკა ყოველდღე თავისით განახლდება.</li></ul>
+    <ul class="en"><li>Creator gives one “empty” feature that starts the flow.</li><li>HTTPCaller: call a URL (e.g. an open GeoJSON feed such as USGS earthquakes).</li><li>The result is text — turn it into features (FeatureReader / JSONFragmenter).</li><li>Run on a schedule and the map refreshes itself every day.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>API-ის გამოყენების წესები (rate limit, ლიცენზია) ყოველთვის წაიკითხეთ.<br><b>✎ </b>ჩამოტვირთეთ ბოლო 24 საათის მიწისძვრები და გახსენით QGIS-ში.</div>
+    <div class="box en"><b>⚠ </b>Always read the API’s usage rules (rate limit, licence).<br><b>✎ </b>Download the last 24 hours of earthquakes and open them in QGIS.</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P9</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ბაზაში ჩატვირთვა: PostGIS</span><span class="en">Loading to a database: PostGIS</span></h2>
+  <div class="chain"><span class="blk">Reader</span><span class="arr">→</span><span class="blk">ChangeDetector</span><span class="arr">→</span><span class="blk">Writer: PostGIS (Insert / Update / Delete)</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Database Connection ერთხელ ინახება და ყველა workspace-ში გამოიყენება.</li><li>Writer-ში Feature Operation: Insert, Update ან Delete.</li><li>ChangeDetector ადარებს ძველ და ახალ მონაცემს — ბაზაში მხოლოდ ცვლილებები იწერება.</li><li>ცხრილის სქემა (ველები, ტიპები) workspace-ში ჩანს და კონტროლდება.</li></ul>
+    <ul class="en"><li>A Database Connection is saved once and reused in every workspace.</li><li>In the Writer set Feature Operation: Insert, Update or Delete.</li><li>ChangeDetector compares old and new data — only the changes are written to the database.</li><li>The table schema (fields, types) is visible and controlled in the workspace.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>პაროლს workspace-ში ნუ ჩაწერთ ღიად — გამოიყენეთ Connection-ები და არ გააზიაროთ ისინი ფაილთან ერთად.<br><b>✎ </b>ჩატვირთეთ ერთი ფენა PostGIS-ში, შეცვალეთ 2 ჩანაწერი და გაუშვით ხელახლა — რა მოხდა?</div>
+    <div class="box en"><b>⚠ </b>Do not write passwords in plain text in a workspace — use Connections and do not share them with the file.<br><b>✎ </b>Load one layer into PostGIS, change 2 records and run again — what happened?</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P10</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ხარისხის კონტროლი (QA)</span><span class="en">Quality control (QA)</span></h2>
+  <div class="chain"><span class="blk">Reader</span><span class="arr">→</span><span class="blk">GeometryValidator</span><span class="arr">→</span><span class="blk">Tester</span><span class="arr">→</span><span class="blk">DuplicateFilter</span><span class="arr">→</span><span class="blk">StatisticsCalculator</span><span class="arr">→</span><span class="blk">Excel Writer</span></div>
+  <div class="cols">
+    <ul class="ka"><li>GeometryValidator: ცარიელი, თვითგადამკვეთი და არასწორი გეომეტრიები.</li><li>Tester: ცარიელი ან დაუშვებელი მნიშვნელობები ატრიბუტებში.</li><li>DuplicateFilter: დუბლიკატები გასაღების მიხედვით.</li><li>შედეგი: „სუფთა“ მონაცემი + Excel ანგარიში შეცდომებით, რომელიც სხვას გადაეცემა.</li></ul>
+    <ul class="en"><li>GeometryValidator: empty, self-intersecting and invalid geometries.</li><li>Tester: empty or disallowed attribute values.</li><li>DuplicateFilter: duplicates by key.</li><li>Result: “clean” data + an Excel report of errors you can hand to someone.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>QA workflow ერთხელ იწერება და ყველა ახალ მონაცემზე გამოიყენება — ეს ორგანიზაციის სტანდარტი ხდება.<br><b>✎ </b>იპოვეთ თქვენი ფენის არასწორი გეომეტრიები და ჩამოთვალეთ ისინი ცხრილში.</div>
+    <div class="box en"><b>⚠ </b>A QA workflow is written once and run on every new dataset — it becomes an organisation standard.<br><b>✎ </b>Find the invalid geometries in your layer and list them in a table.</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P11</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">ავტომატიზაცია: პარამეტრები და ბრძანების ხაზი</span><span class="en">Automation: parameters and the command line</span></h2>
+  <div class="chain"><span class="blk">Published Parameters</span><span class="arr">→</span><span class="blk">Workspace</span><span class="arr">→</span><span class="blk">fme.exe / FME Flow</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Published Parameter-ები (საქაღალდე, მანძილი, CRS) workspace-ს „ხელსაწყოდ“ აქცევს.</li><li>ბრძანების ხაზი: fme workspace.fmw --DIST 500 --SRC_FOLDER data/</li><li>განრიგი: Windows Task Scheduler ან cron; სერვერზე — FME Flow Automations / Schedules.</li><li>Flow-ზე გამოქვეყნებული workspace ვებ-ფორმად იხსნება — კოდის გარეშე.</li></ul>
+    <ul class="en"><li>Published Parameters (folder, distance, CRS) turn a workspace into a tool.</li><li>Command line: fme workspace.fmw --DIST 500 --SRC_FOLDER data/</li><li>Schedule: Windows Task Scheduler or cron; on the server — FME Flow Automations / Schedules.</li><li>A workspace published on Flow opens as a web form — no code needed.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>აქ მთავრდება „სკრიპტი ჩემს კომპზე“ და იწყება გუნდური ინფრასტრუქტურა.<br><b>✎ </b>რომელი 2 პარამეტრი გახდებოდა სასარგებლო თქვენს workspace-ში?</div>
+    <div class="box en"><b>⚠ </b>This is where “a script on my computer” ends and team infrastructure begins.<br><b>✎ </b>Which 2 parameters would be useful in your workspace?</div>
+  </div>
+</article>
+
+<article class="cd pr">
+  <header><span class="id">P12</span><span class="kind">WORKFLOW</span></header>
+  <h2><span class="ka">შეცდომების პოვნა (debug)</span><span class="en">Finding mistakes (debugging)</span></h2>
+  <div class="chain"><span class="blk">Visual Preview</span><span class="arr">→</span><span class="blk">Feature Caching</span><span class="arr">→</span><span class="blk">Run To This</span><span class="arr">→</span><span class="blk">Inspector / Logger</span></div>
+  <div class="cols">
+    <ul class="ka"><li>Feature Caching ჩართეთ და ბლოკზე მარჯვენა ღილაკით აირჩიეთ „Run To This“.</li><li>მწვანე ნიშანი ბლოკზე = feature-ები ჩანს; ლუპა = გახსენი Data Inspector-ში.</li><li>Inspector — საკონტროლო წერტილი ნებისმიერ ადგილას; Logger — წერს შეტყობინებას ლოგში.</li><li>Translation Log: წაიკითხეთ ზემოდან — პირველი შეცდომა ხშირად ყველაფერს ხსნის.</li></ul>
+    <ul class="en"><li>Turn on Feature Caching and right-click a block → “Run To This”.</li><li>A green mark on a block = features available; the magnifier = open in the Data Inspector.</li><li>Inspector — a checkpoint anywhere; Logger — writes a message to the log.</li><li>Translation Log: read from the top — the first error often explains everything.</li></ul>
+  </div>
+  <div class="cols boxes">
+    <div class="box ka"><b>⚠ </b>ბლოკები დაასახელეთ (Bookmarks, Annotations), რომ სქემა 3 თვის შემდეგაც გასაგები იყოს.<br><b>✎ </b>განზრახ გააფუჭეთ CRS და იპოვეთ, სად გაქრა feature-ები.</div>
+    <div class="box en"><b>⚠ </b>Label your blocks (Bookmarks, Annotations) so the diagram is still readable in 3 months.<br><b>✎ </b>Deliberately break the CRS and find where the features disappear.</div>
+  </div>
+</article>
+
+<article class="cd ref">
+  <header><span class="id">R1</span><span class="kind">CHEAT SHEET</span></header>
+  <h2><span class="ka">24 transformer, რომელიც ყველაზე ხშირად გამოგადგებათ</span><span class="en">24 transformers you will use most</span></h2>
+  <table class="cheat"><tr><td><b>Creator</b></td><td class="ka">ქმნის ცარიელ feature-ს</td><td class="en">creates an empty feature</td></tr><tr><td><b>AttributeManager</b></td><td class="ka">ველების გადარქმევა/წაშლა/შექმნა</td><td class="en">rename / remove / create fields</td></tr><tr><td><b>AttributeCreator</b></td><td class="ka">ახალი ველი ფორმულით</td><td class="en">new field from a formula</td></tr><tr><td><b>Tester</b></td><td class="ka">ფილტრი პირობით (Passed/Failed)</td><td class="en">condition filter (Passed/Failed)</td></tr><tr><td><b>Reprojector</b></td><td class="ka">CRS-ის შეცვლა</td><td class="en">change CRS</td></tr><tr><td><b>CoordinateSystemSetter</b></td><td class="ka">CRS-ის მინიჭება (გარეშე გადაყვანის)</td><td class="en">assign CRS (no conversion)</td></tr><tr><td><b>Clipper</b></td><td class="ka">ჭრა პოლიგონით</td><td class="en">clip with a polygon</td></tr><tr><td><b>Buffer</b></td><td class="ka">ბუფერული ზონა</td><td class="en">buffer zone</td></tr><tr><td><b>Dissolver</b></td><td class="ka">პოლიგონების გაერთიანება</td><td class="en">merge polygons</td></tr><tr><td><b>Aggregator</b></td><td class="ka">ობიექტების დაჯგუფება</td><td class="en">group features</td></tr><tr><td><b>FeatureMerger</b></td><td class="ka">ატრიბუტების მიბმა გასაღებით</td><td class="en">join attributes by key</td></tr><tr><td><b>Joiner</b></td><td class="ka">Left/Inner/Full join</td><td class="en">Left/Inner/Full join</td></tr><tr><td><b>SpatialFilter</b></td><td class="ka">სივრცითი ფილტრი (კვეთა, შიგნით)</td><td class="en">spatial filter (intersects, within)</td></tr><tr><td><b>SpatialRelator</b></td><td class="ka">სივრცითი ურთიერთობა ატრიბუტებში</td><td class="en">spatial relation into attributes</td></tr><tr><td><b>AreaCalculator</b></td><td class="ka">ფართობი</td><td class="en">area</td></tr><tr><td><b>LengthCalculator</b></td><td class="ka">სიგრძე</td><td class="en">length</td></tr><tr><td><b>StatisticsCalculator</b></td><td class="ka">ჯამი, საშუალო, მინ/მაქს</td><td class="en">sum, mean, min/max</td></tr><tr><td><b>Sorter</b></td><td class="ka">დახარისხება</td><td class="en">sort</td></tr><tr><td><b>DuplicateFilter</b></td><td class="ka">დუბლიკატების მოშორება</td><td class="en">remove duplicates</td></tr><tr><td><b>GeometryValidator</b></td><td class="ka">გეომეტრიის შემოწმება</td><td class="en">validate geometry</td></tr><tr><td><b>HTTPCaller</b></td><td class="ka">ვებ-მოთხოვნა (API)</td><td class="en">web request (API)</td></tr><tr><td><b>PythonCaller</b></td><td class="ka">საკუთარი Python კოდი</td><td class="en">your own Python code</td></tr><tr><td><b>Inspector</b></td><td class="ka">შუალედური შემოწმება</td><td class="en">intermediate check</td></tr><tr><td><b>Logger</b></td><td class="ka">შეტყობინება ლოგში</td><td class="en">message to the log</td></tr></table>
+</article>
+
+<article class="cd ref">
+  <header><span class="id">R2</span><span class="kind">RESOURCES · რესურსები</span></header>
+  <h2><span class="ka">სად ვისწავლოთ უფასოდ</span><span class="en">Where to learn for free</span></h2>
+  <ul class="res"><li><b>FME Academy (free training)</b><br><span>https://academy.safe.com/</span></li><li><b>FME Accelerator — 90 min intro</b><br><span>https://academy.safe.com/fme-accelerator</span></li><li><b>Integrate Data with the FME Platform</b><br><span>https://academy.safe.com/path/integrate-data-with-the-fme-platform</span></li><li><b>FME Form Basic</b><br><span>https://academy.safe.com/path/fme-form-basic</span></li><li><b>FME Form Advanced</b><br><span>https://academy.safe.com/path/fme-form-advanced</span></li><li><b>FME Flow Authoring</b><br><span>https://academy.safe.com/page/fme-flow-authoring</span></li><li><b>FMEData — sample data &amp; workspaces</b><br><span>https://github.com/safesoftware/FMEData/</span></li><li><b>FME Training Terms of Use</b><br><span>https://www.safe.com/legal/#fme-training-terms-of-use</span></li><li><b>FME Community / Hub</b><br><span>https://community.safe.com/ · https://hub.safe.com/</span></li><li><b>GIS-Edu-Georgia</b><br><span>https://github.com/GIS-Edu-Georgia</span></li></ul>
+  <div class="cols boxes">
+    <div class="box ka">დაიწყეთ FME Accelerator-ით (90 წუთი), შემდეგ FME Form Basic.</div>
+    <div class="box en">Start with the FME Accelerator (90 minutes), then FME Form Basic.</div>
+  </div>
+</article>
+</body>
+</html>
