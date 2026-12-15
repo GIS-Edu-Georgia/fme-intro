@@ -15,3 +15,30 @@
 .grid.g3{grid-template-columns:repeat(3,1fr)} @media (max-width:800px){.grid.g3{grid-template-columns:1fr}}
 html[lang="ka"] .grid.g3 [lang="en"],html[lang="en"] .grid.g3 [lang="ka"]{display:none}
 .grid.ov .mini span{font-size:clamp(13px,1.5vw,18px); color:var(--ink)}
+
+/* ---- FME brand ---- */
+:root{--accent:#F55215; --accent2:#0088a8; --cyan:#00D7FF}
+:root[data-theme="dark"]{--accent:#ff7a45; --accent2:#00D7FF}
+h1,h2{font-weight:800}
+.slide::after{content:""; position:absolute; top:calc(var(--pad) * .4); right:var(--pad); width:clamp(70px,8vw,112px); aspect-ratio:100/48;
+  background:url(brand/fme-logo-black.svg) center/contain no-repeat; pointer-events:none}
+:root[data-theme="dark"] .slide::after{background-image:url(brand/fme-logo-white.svg)}
+.slide.cover::after{display:none}
+.slide.cover{background:#111; position:relative; overflow:hidden}
+.slide.cover::before{content:""; position:absolute; right:-6vw; top:-8vw; width:34vw; height:34vw; border-radius:50%; background:var(--cyan)}
+.slide.cover h1,.slide.cover .lead,.slide.cover .kicker,.slide.cover .small{position:relative; z-index:2}
+.slide.cover .kicker{color:var(--cyan)}
+.slide.cover .brand{height:clamp(60px,12vw,150px); width:auto; align-self:flex-start; margin-bottom:12px; position:relative; z-index:2}
+.chain .blk{border-radius:8px; border-width:2px}
+.chain .blk.rd{background:var(--cyan); border-color:#0097b8; color:#111}
+.chain .blk.tr{background:#fff; border-color:var(--accent); color:#111}
+.chain .blk.wr{background:#111; border-color:#111; color:#fff}
+.chain .arr{color:var(--accent)}
+.two.img{grid-template-columns:1.05fr 1fr; align-items:center}
+figure.shot{margin:12px 0 0; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 6px 22px rgba(0,0,0,.15); padding:6px; display:flex; gap:6px; align-items:center; justify-content:center}
+figure.shot img{max-width:100%; max-height:46vh; object-fit:contain; min-width:0}
+figure.shot.n2 img{max-width:50%}
+.two.img figure.shot{margin:0}
+.slide .legal{font-size:11px; max-width:70ch}
+.two.img{align-items:start} .two.img figure.shot img{max-height:52vh} .callout{margin-top:10px;padding:8px 12px}
+.two.img .pts li{font-size:clamp(13px,1.3vw,17px); line-height:1.38} .two.img .callout{margin-top:7px;padding:6px 11px;font-size:clamp(12px,1.2vw,15px)} .slide h2{margin-bottom:.25em} .chain{margin:6px 0 10px}

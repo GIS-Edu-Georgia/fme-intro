@@ -1,0 +1,16 @@
+This repository is released under two licences. Safe Software material is NOT covered by either
+of them: see NOTICE.
+
+1. THE ENGINE AND BUILD SCRIPTS — MIT License
+   Applies to: assets/deck.css, assets/deck.js, assets/fme.css, assets/cards.css, build.mjs
+   Copyright (c) 2026 Python_Basics contributors (slide engine) and GIS-Edu-Georgia contributors.
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+   and associated documentation files, to deal in the Software without restriction, including the
+   rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject
+   to inclusion of this notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+2. THE TEACHING CONTENT — CC BY 4.0
+   Applies to: src/content.mjs, index.html, presentations/*.html, cards/*.html,
+               dist/FME_cards_KA_EN.pdf (text and layout only), README.md
+   https://creativecommons.org/licenses/by/4.0/
+   Copyright (c) 2026 GIS-Edu-Georgia contributors.

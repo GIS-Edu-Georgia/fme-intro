@@ -163,6 +163,24 @@ export const theory = [
       en: 'Who gains more from Flow: one analyst, or 20 colleagues who do not code?',
     },
   },
+  {
+    id: 'T8',
+    title: { ka: 'FME რეალურ სამყაროში', en: 'FME in the real world' },
+    ka: [
+      'UK Power Networks: ბარათების სურათები → Azure → რიგი (Queue) → Google Gemini → Azure SQL ბაზა.',
+      'City of Naperville: Survey123 → FME → Cityworks (სამუშაო დავალება) → Power BI.',
+      'FME შუაშია და აკავშირებს სისტემებს, რომლებიც ერთმანეთს „არ ესმით“. (მაგალითები: Safe Software-ის სასწავლო მასალა.)',
+    ],
+    en: [
+      'UK Power Networks: card images → Azure → Queue → Google Gemini → Azure SQL database.',
+      'City of Naperville: Survey123 → FME → Cityworks (work orders) → Power BI.',
+      'FME sits in the middle and connects systems that do not “understand” each other. (Examples: Safe Software training material.)',
+    ],
+    task: {
+      ka: 'რომელ ორ სისტემას აკავშირებთ ყველაზე ხშირად ხელით? როგორ გამოიყურებოდა მათ შორის FME?',
+      en: 'Which two systems do you connect by hand most often? What would FME between them look like?',
+    },
+  },
 ];
 
 // ---------- PRACTICE: workflows ----------

@@ -9,8 +9,22 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const L = (o) => `<span lang="ka">${esc(o.ka)}</span><span lang="en">${esc(o.en)}</span>`;
 const ul = (o, cls = 'pts tight') =>
   ['ka', 'en'].map((l) => `<ul class="${cls}" lang="${l}">${o[l].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('');
-const chain = (c) =>
+const chainOld = (c) =>
   `<div class="chain">${c.map((x, i) => `${i ? '<span class="arr">→</span>' : ''}<span class="blk">${esc(x)}</span>`).join('')}</div>`;
+
+const IMG = {
+  T1: ['formats-growth'], T2: ['fme-by-numbers'], T3: ['canvas-excel-to-gdb'], T4: ['interface-tour'],
+  T5: ['connect-transform-automate'], T7: ['platform'], T8: ['case-uk-power-networks', 'case-naperville'],
+  P1: ['excel-to-geodatabase'], P2: ['map-view'], P3: ['data-preview'], P4: ['map-vancouver'],
+  P5: ['writer-feature-type'], P6: ['map-points'], P7: ['canvas-feature-types'], P8: ['canvas-creator-httpcaller'],
+  P9: ['case-naperville'], P10: ['case-uk-io'], P11: ['automation-flow'], P12: ['canvas-http-json'],
+};
+const imgs = (id, rel) => (IMG[id] || []).map((n) => `<img src="${rel}assets/safe/${n}.png" alt="">`).join('');
+const kindOf = (x) => (/^Reader/i.test(x) ? 'rd' : /^Writer/i.test(x) ? 'wr' : 'tr');
+const chain2 = (c) =>
+  `<div class="chain">${c.map((x, i) => `${i ? '<span class="arr">▸</span>' : ''}<span class="blk ${kindOf(x)}">${esc(x)}</span>`).join('')}</div>`;
+
+const chain = chain2;
 
 // ---------------- SLIDES ----------------
 const slides = [];
@@ -18,7 +32,8 @@ const S = (inner, cls = '') => slides.push(`<section class="slide ${cls}">\n${in
 const kick = (o) => `<p class="kicker">${L(o)}</p>`;
 const note = (o) => `<div class="note">${L(o)}</div>`;
 
-S(`${kick({ ka: 'შესავალი ლექცია · 1 საათი', en: 'Introductory lecture · 1 hour' })}
+S(`<img class="brand" src="../assets/brand/fme-logo-white.svg" alt="FME by Safe Software">
+${kick({ ka: 'შესავალი ლექცია · 1 საათი', en: 'Introductory lecture · 1 hour' })}
 <h1>${L(meta.title)}</h1>
 <p class="lead" style="margin-top:16px">${L(meta.sub)}</p>
 <p class="small muted" style="margin-top:14px">${L({ ka: 'კლავიში L — ენა · S — ლექტორის ხედი · N — ჩანაწერები', en: 'Key L — language · S — presenter view · N — notes' })}</p>
@@ -45,7 +60,7 @@ theory.forEach((t, i) => {
   S(`${kick({ ka: `იდეა ${i + 1}/${theory.length}`, en: `Idea ${i + 1}/${theory.length}` })}
 <h2>${L(t.title)}</h2>
 ${t.chain ? chain(t.chain) : ''}
-${t.id === 'T6' ? compare(t) : ul(t)}
+${IMG[t.id] ? `<div class="two img"><div>${ul(t)}</div><figure class="shot n${IMG[t.id].length}">${imgs(t.id, '../')}</figure></div>` : t.id === 'T6' ? compare(t) : ul(t)}
 <div class="callout tip"><b>${L({ ka: 'დაფიქრდით', en: 'Think' })}</b>${L(t.task)}</div>`);
 });
 
@@ -59,9 +74,10 @@ practice.forEach((p) => {
   S(`${kick({ ka: `${p.id} · workflow`, en: `${p.id} · workflow` })}
 <h2>${L(p.title)}</h2>
 ${chain(p.chain)}
-<div class="two"><div>${ul(p)}</div>
-<div><div class="callout warn"><b>${L({ ka: 'ყურადღება', en: 'Watch out' })}</b>${L(p.tip)}</div>
-<div class="callout tip"><b>${L({ ka: 'სცადეთ', en: 'Try it' })}</b>${L(p.task)}</div></div></div>`);
+<div class="two img"><div>${ul(p)}
+<div class="callout warn"><b>${L({ ka: 'ყურადღება', en: 'Watch out' })}</b>${L(p.tip)}</div>
+<div class="callout tip"><b>${L({ ka: 'სცადეთ', en: 'Try it' })}</b>${L(p.task)}</div></div>
+${IMG[p.id] ? `<figure class="shot n1">${imgs(p.id, '../')}</figure>` : ''}</div>`);
 });
 
 S(`${kick({ ka: 'ცნობარი', en: 'Reference' })}
@@ -81,7 +97,8 @@ ${note({ ka: 'მასალა და ბარათები ამ რე�
 S(`${kick({ ka: 'მადლობა', en: 'Thank you' })}
 <h2>${L({ ka: 'კითხვები?', en: 'Questions?' })}</h2>
 <p class="lead">${L({ ka: 'ყველა მასალა ორენოვანია და ღიაა.', en: 'All material is bilingual and open.' })}</p>
-<p class="small muted">${esc(meta.repo)}</p>`, 'closing');
+<p class="small muted">${esc(meta.repo)}</p>
+<p class="small muted legal">FME® is a registered trademark of Safe Software Inc. Screenshots and diagrams © Safe Software Inc., from FME training material (github.com/safesoftware, FME Academy), used under Safe’s FME Training Terms of Use. This is an independent educational resource, not endorsed by Safe Software.</p>`, 'closing');
 
 const deckHtml = `<!doctype html>
 <html lang="ka">
@@ -106,49 +123,81 @@ fs.mkdirSync(path.join(root, 'presentations'), { recursive: true });
 fs.writeFileSync(path.join(root, 'presentations/fme-intro.html'), deckHtml);
 
 // ---------------- CARDS ----------------
-const cardBody = (c, kind) => `
+const LEGAL = 'FME® is a registered trademark of Safe Software Inc. Screenshots © Safe Software Inc. (FME training material, used under Safe’s Training Terms of Use). Independent educational card, not endorsed by Safe.';
+const head = (id, kindText) => `<header><img class="logo" src="../assets/brand/fme-logo-white.svg" alt="FME"><span class="id">${id}</span><span class="kind">${kindText}</span></header>`;
+const foot = (n) => `<footer><span>${LEGAL}</span><b>${n}</b></footer>`;
+let cardNo = 0;
+const cardBody = (c, kind) => {
+  cardNo++;
+  return `
 <article class="cd ${kind}">
-  <header><span class="id">${c.id}</span><span class="kind">${kind === 'th' ? 'IDEA · იდეა' : 'WORKFLOW'}</span></header>
-  <h2><span class="ka">${esc(c.title.ka)}</span><span class="en">${esc(c.title.en)}</span></h2>
-  ${c.chain ? chain(c.chain) : ''}
+  ${head(c.id, kind === 'th' ? 'IDEA · იდეა' : 'WORKFLOW')}
+  <section class="top">
+    <div class="ttl">
+      <h2><span class="ka">${esc(c.title.ka)}</span><span class="en">${esc(c.title.en)}</span></h2>
+      ${c.chain ? chain(c.chain) : ''}
+    </div>
+    ${IMG[c.id] ? `<figure class="shot n${IMG[c.id].length}">${imgs(c.id, '../')}</figure>` : ''}
+  </section>
   <div class="cols">
     <ul class="ka">${c.ka.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <ul class="en">${c.en.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   </div>
   <div class="cols boxes">
-    <div class="box ka">${c.tip ? `<b>⚠ </b>${esc(c.tip.ka)}<br>` : ''}<b>✎ </b>${esc(c.task.ka)}</div>
-    <div class="box en">${c.tip ? `<b>⚠ </b>${esc(c.tip.en)}<br>` : ''}<b>✎ </b>${esc(c.task.en)}</div>
+    <div class="box ka">${c.tip ? `<p><b>⚠</b> ${esc(c.tip.ka)}</p>` : ''}<p class="try"><b>✎ სცადეთ</b> ${esc(c.task.ka)}</p></div>
+    <div class="box en">${c.tip ? `<p><b>⚠</b> ${esc(c.tip.en)}</p>` : ''}<p class="try"><b>✎ Try it</b> ${esc(c.task.en)}</p></div>
   </div>
+  ${foot(cardNo + 1)}
 </article>`;
+};
 
+const total = theory.length + practice.length + 4;
 const cheatCard = `
 <article class="cd ref">
-  <header><span class="id">R1</span><span class="kind">CHEAT SHEET</span></header>
-  <h2><span class="ka">24 transformer, რომელიც ყველაზე ხშირად გამოგადგებათ</span><span class="en">24 transformers you will use most</span></h2>
+  ${head('R1', 'CHEAT SHEET')}
+  <h2 class="solo"><span class="ka">24 transformer, რომელიც ყველაზე ხშირად გამოგადგებათ</span><span class="en">24 transformers you will use most</span></h2>
   <table class="cheat">${cheat
     .map(([n, d]) => `<tr><td><b>${n}</b></td><td class="ka">${esc(d.ka)}</td><td class="en">${esc(d.en)}</td></tr>`)
     .join('')}</table>
+  ${foot(total - 1)}
+</article>`;
+
+const galleryCard = `
+<article class="cd ref">
+  ${head('R2', 'GALLERY · გალერეა')}
+  <h2 class="solo"><span class="ka">FME-ის ნამდვილი workflow-ები</span><span class="en">Real FME workflows</span></h2>
+  <div class="gal">
+    ${['excel-to-geodatabase', 'automation-flow', 'case-uk-power-networks', 'case-naperville'].map((n) => `<figure><img src="../assets/safe/${n}.png" alt=""></figure>`).join('')}
+  </div>
+  <div class="cols boxes">
+    <div class="box ka">Excel → Esri Geodatabase · FME Flow-ის განრიგი და ელფოსტა · UK Power Networks (სურათი → AI → SQL) · Naperville (Survey123 → Cityworks → Power BI)</div>
+    <div class="box en">Excel → Esri Geodatabase · FME Flow schedule and email · UK Power Networks (image → AI → SQL) · Naperville (Survey123 → Cityworks → Power BI)</div>
+  </div>
+  ${foot(total - 2)}
 </article>`;
 
 const resCard = `
 <article class="cd ref">
-  <header><span class="id">R2</span><span class="kind">RESOURCES · რესურსები</span></header>
-  <h2><span class="ka">სად ვისწავლოთ უფასოდ</span><span class="en">Where to learn for free</span></h2>
+  ${head('R3', 'RESOURCES · რესურსები')}
+  <h2 class="solo"><span class="ka">სად ვისწავლოთ უფასოდ</span><span class="en">Where to learn for free</span></h2>
   <ul class="res">${resources.map(([n, u]) => `<li><b>${esc(n)}</b><br><span>${esc(u)}</span></li>`).join('')}</ul>
   <div class="cols boxes">
-    <div class="box ka">დაიწყეთ FME Accelerator-ით (90 წუთი), შემდეგ FME Form Basic.</div>
-    <div class="box en">Start with the FME Accelerator (90 minutes), then FME Form Basic.</div>
+    <div class="box ka"><p class="try"><b>✎ დაიწყეთ</b> FME Accelerator-ით (90 წუთი), შემდეგ FME Form Basic.</p></div>
+    <div class="box en"><p class="try"><b>✎ Start</b> with the FME Accelerator (90 minutes), then FME Form Basic.</p></div>
   </div>
+  ${foot(total)}
 </article>`;
 
 const cover = `
 <article class="cd cover">
+  <img class="biglogo" src="../assets/brand/fme-logo-white.svg" alt="FME by Safe Software">
   <h1><span class="ka">${esc(meta.title.ka)}</span><span class="en">${esc(meta.title.en)}</span></h1>
-  <p class="ka">${esc(meta.sub.ka)}</p>
-  <p class="en">${esc(meta.sub.en)}</p>
-  <p class="how"><b>ქართ.</b> ბარათები A5-ზეა: ორივე ენა გვერდიგვერდ. <b>EN</b> Cards are A5: both languages side by side.<br>
-  <b>იდეა · IDEA</b> T1–T7 &nbsp; <b>WORKFLOW</b> P1–P12 &nbsp; <b>R</b> R1–R2</p>
-  <p class="small">${esc(meta.repo)}</p>
+  <p class="sub ka">${esc(meta.sub.ka)}</p>
+  <p class="sub en">${esc(meta.sub.en)}</p>
+  <img class="icons" src="../assets/brand/safe-product-icons.svg" alt="FME Form · FME Flow · FME Realize">
+  <p class="how"><b>ქართ.</b> A5 ბარათები, ორივე ენა გვერდიგვერდ. <b>EN</b> A5 cards, both languages side by side.<br>
+  <b>T1–T8</b> იდეა · idea &nbsp; <b>P1–P12</b> workflow &nbsp; <b>R1–R3</b> ${'ცნობარი · reference'}</p>
+  <p class="legal">${LEGAL}</p>
 </article>`;
 
 const cardsHtml = `<!doctype html>
@@ -163,6 +212,7 @@ ${cover}
 ${theory.map((c) => cardBody(c, 'th')).join('\n')}
 ${practice.map((c) => cardBody(c, 'pr')).join('\n')}
 ${cheatCard}
+${galleryCard}
 ${resCard}
 </body>
 </html>
@@ -181,4 +231,4 @@ if (process.argv.includes('--no-pdf') || !chrome) {
   pdf(path.join(root, 'cards/fme-cards.html'), path.join(root, 'dist/FME_cards_KA_EN.pdf'));
   console.log('PDF done');
 }
-console.log(`slides: ${slides.length}, cards: ${theory.length + practice.length + 3}`);
+console.log(`slides: ${slides.length}, cards: ${theory.length + practice.length + 4}`);

@@ -1,0 +1,29 @@
+SAFE SOFTWARE MATERIAL (not covered by this repository's licences)
+
+Copyright (c) Safe Software Inc. FME® is a registered trademark of Safe Software Inc.
+This is an independent educational resource. It is not endorsed or approved by Safe Software Inc.
+
+Included from Safe Software's FME training material (github.com/safesoftware/FMETraining,
+FME Academy, course "Integrate Data with the FME Platform", version 2026.1):
+  - assets/safe/*.png  (screenshots and diagrams, unmodified)
+They are reused under Safe's FME Training Terms of Use and the FMEData licence
+(https://www.safe.com/legal/#fme-training-terms-of-use, https://github.com/safesoftware/FMEData):
+the origin is not misrepresented, Safe's copyright notices stay on the images, and no
+endorsement by Safe is suggested.
+
+Included from Safe Software's websites (fme.safe.com):
+  - assets/brand/*  (FME logo, product icons, favicon). Trademarks of Safe Software Inc.,
+    used here only to identify the software being taught. Do not reuse them to imply affiliation.
+
+DISCLAIMER (as required by the FMEData licence): The material is provided "as-is". Safe Software Inc.
+makes no warranty either expressed or implied, including, but not limited to, any implied warranties of
+merchantability, non-infringement, or fitness for a particular purpose, and makes such material available
+solely on an "as-is" basis. In no event shall Safe Software Inc. be liable to anyone for direct, indirect,
+special, collateral, incidental, or consequential damages in connection with or arising out of the use,
+modification or distribution of this material. The material describes the functionality and use of the
+software at the time of publication and is subject to change without notice.
+
+Data sources of the screenshots: City of Vancouver open data (Open Government Licence - Vancouver);
+see https://github.com/safesoftware/FMEData/blob/main/LICENSE.md.
+
+Slide engine (assets/deck.css, assets/deck.js): https://github.com/GIS-Edu-Georgia/python-course (MIT).
